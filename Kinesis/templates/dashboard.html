@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/dasboard.css">
+    <title>User Profile Dashboard</title>
+</head>
+<body>
+    <header>
+        <h1>Welcome, {{ username }}!</h1>
+        <nav>
+            <a href="/create_event">Create Event</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <section id="profile-section">
+            <h2>Complete Your Profile</h2>
+            <form action="/update_profile" method="POST" id="profile-form">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" name="age" required>
+                </div>
+                <div class="form-group">
+                    <label for="gender">Gender:</label>
+                    <select id="gender" name="gender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="location">Location:</label>
+                    <input type="text" id="location" name="location" required>
+                </div>
+                <div class="form-group">
+                    <label for="sports">Sports Interests:</label>
+                    <select id="sports" name="sports[]" multiple>
+                        <option value="Soccer">Soccer</option>
+                        <option value="Tennis">Tennis</option>
+                        <option value="Basketball">Basketball</option>
+                        <option value="Running">Running</option>
+                        <option value="Cricket">Cricket</option>
+                        <option value="Badminton">Badminton</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="skill_level">Skill Level:</label>
+                    <select id="skill_level" name="skill_level">
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="availability">Availability:</label>
+                    <input type="text" id="availability" name="availability" placeholder="e.g., Evenings, Weekends" required>
+                </div>
+                <button type="submit" class="btn-primary">Save Profile</button>
+            </form>
+        </section>
+        <section id="events-section">
+            <h2>Available Events</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event Name</th>
+                        <th>Location</th>
+                        <th>Skill Level</th>
+                        <th>Date</th>
+                        <th>Host</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in events %}
+                    <tr>
+                        <td>{{ event[1] }}</td>
+                        <td>{{ event[2] }}</td>
+                        <td>{{ event[3] }}</td>
+                        <td>{{ event[4] }}</td>
+                        <td>{{ event[5] }}</td>
+                        <td><a href="/join_event/{{ event[0] }}">Join</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
